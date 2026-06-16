@@ -16,7 +16,6 @@ import type {
 import type { TopEstablishmentsData } from "@/features/dashboard/lib/top-establishments-queries";
 import { excludeTransactionsFromExcludedAccounts } from "@/features/dashboard/lib/transaction-filters";
 import type { PaymentConditionsData } from "@/features/dashboard/payments/payment-conditions-queries";
-import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import type { PaymentMethodsData } from "@/features/dashboard/payments/payment-methods-queries";
 import type { PaymentStatusData } from "@/features/dashboard/payments/payment-status-queries";
 import {
@@ -26,6 +25,7 @@ import {
 } from "@/shared/lib/accounts/constants";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { TRANSFER_CATEGORY_NAME } from "@/shared/lib/transfers/constants";
 import {
 	compareDateOnly,

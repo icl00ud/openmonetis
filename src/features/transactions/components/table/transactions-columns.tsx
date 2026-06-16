@@ -268,7 +268,10 @@ function buildColumns({
 								)}
 
 								{excludeFromTotals && (
-									<Badge variant="outline" className="px-2 text-xs text-muted-foreground">
+									<Badge
+										variant="outline"
+										className="px-2 text-xs text-muted-foreground"
+									>
 										Fora dos totais
 									</Badge>
 								)}
