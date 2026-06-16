@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.9.0] - 2026-06-16
+
+Esta versão ataca a confusão de "quanto gastei este mês". O dashboard ganha um seletor de base de cálculo: em vez de misturar gasto direto (contado quando aconteceu) com gasto de cartão (contado quando a fatura cai), agora dá para ver tudo pela data da compra — o número real do que você comprou no mês — ou manter a visão por fatura quando quiser planejar pagamentos.
+
+### Adicionado
+- Seletor "Por data da compra / Por fatura" no dashboard. Afeta o total de despesas, o saldo de receitas/despesas e as categorias. Contas a pagar, faturas, saldo e metas permanecem por fatura. A escolha fica salva por usuário (padrão: por data da compra).
+
 ## [2.8.0] - 2026-06-16
 
 Esta versão dá controle sobre o que entra nas contas: agora dá para marcar um lançamento para ficar fora dos totais e relatórios sem perder seu efeito no saldo. É feita sob medida para ajustes de saldo, que corrigem o saldo da conta sem representar uma despesa ou receita real — antes eles inflavam as métricas como se fossem gastos de verdade.
