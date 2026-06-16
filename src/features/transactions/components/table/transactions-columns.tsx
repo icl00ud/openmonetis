@@ -168,6 +168,7 @@ function buildColumns({
 					isDivided,
 					isAnticipated,
 					hasAttachments,
+					excludeFromTotals,
 				} = row.original;
 
 				const installmentBadge =
@@ -264,6 +265,12 @@ function buildColumns({
 											Parcela antecipada
 										</TooltipContent>
 									</Tooltip>
+								)}
+
+								{excludeFromTotals && (
+									<Badge variant="outline" className="px-2 text-xs text-muted-foreground">
+										Fora dos totais
+									</Badge>
 								)}
 
 								{!noteAsColumn && hasNote ? (
