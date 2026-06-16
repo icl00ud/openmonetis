@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { DashboardBasisToggle } from "@/features/dashboard/components/dashboard-basis-toggle";
 import { DashboardGridEditable } from "@/features/dashboard/components/dashboard-grid-editable";
 import { DashboardMetricsCards } from "@/features/dashboard/components/dashboard-metrics-cards";
 import { DashboardWelcome } from "@/features/dashboard/components/dashboard-welcome";
@@ -26,7 +27,7 @@ export default async function Page({ searchParams }: PageProps) {
 
 	const { dashboardData, preferences, quickActionOptions } =
 		await fetchDashboardPageData(user.id, selectedPeriod);
-	const { dashboardWidgets } = preferences;
+	const { dashboardWidgets, expenseBasis } = preferences;
 	const adminPayerSlug =
 		quickActionOptions.payerOptions.find(
 			(option) => option.value === quickActionOptions.defaultPayerId,
@@ -40,7 +41,10 @@ export default async function Page({ searchParams }: PageProps) {
 	return (
 		<main className="flex flex-col gap-4">
 			<DashboardWelcome name={user.name} />
-			<MonthNavigation />
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<MonthNavigation />
+				<DashboardBasisToggle basis={expenseBasis} />
+			</div>
 			<DashboardMetricsCards
 				metrics={dashboardData.metrics}
 				period={selectedPeriod}
