@@ -365,6 +365,7 @@ const baseFields = z.object({
 		})
 		.optional(),
 	isSettled: z.boolean().nullable().optional(),
+	excludeFromTotals: z.boolean().optional(),
 });
 
 const refineLancamento = (
@@ -698,6 +699,7 @@ export const buildTransactionRecords = ({
 		installmentCount: null as number | null,
 		currentInstallment: null as number | null,
 		isDivided: data.isSplit ?? false,
+		excludeFromTotals: data.excludeFromTotals ?? false,
 		userId,
 		seriesId,
 	};

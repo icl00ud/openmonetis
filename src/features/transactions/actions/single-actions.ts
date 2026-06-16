@@ -332,6 +332,7 @@ export async function updateTransactionAction(
 				categoryId: data.categoryId ?? null,
 				note: data.note ?? null,
 				isSettled: normalizedSettled,
+				excludeFromTotals: data.excludeFromTotals ?? false,
 				installmentCount: data.installmentCount ?? null,
 				recurrenceCount: data.recurrenceCount ?? null,
 				dueDate: data.dueDate ? parseLocalDateString(data.dueDate) : null,
