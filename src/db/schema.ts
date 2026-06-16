@@ -641,6 +641,7 @@ export const transactions = pgTable(
 		dueDate: date("data_vencimento", { mode: "date" }),
 		boletoPaymentDate: date("dt_pagamento_boleto", { mode: "date" }),
 		isSettled: boolean("realizado").default(false),
+		excludeFromTotals: boolean("excluir_dos_totais").notNull().default(false),
 		isDivided: boolean("dividido").default(false),
 		isAnticipated: boolean("antecipado").default(false),
 		anticipationId: uuid("antecipacao_id").references(
