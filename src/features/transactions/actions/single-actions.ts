@@ -563,6 +563,7 @@ export async function updateTransactionSplitPairAction(
 			dueDate,
 			period,
 			isSettled: normalizedSettled,
+			excludeFromTotals: data.excludeFromTotals ?? false,
 			boletoPaymentDate: boletoPaymentDateValue,
 		};
 

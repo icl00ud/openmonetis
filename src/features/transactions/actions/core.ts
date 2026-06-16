@@ -913,6 +913,7 @@ export const updateBulkSchema = z.object({
 		.optional()
 		.nullable(),
 	isSettled: z.boolean().nullable().optional(),
+	excludeFromTotals: z.boolean().optional(),
 });
 
 export type UpdateBulkInput = z.infer<typeof updateBulkSchema>;

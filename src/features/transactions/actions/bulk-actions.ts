@@ -231,6 +231,9 @@ export async function updateTransactionBulkAction(
 			accountId: data.accountId ?? null,
 			cardId: data.cardId ?? null,
 			...(data.isSettled !== undefined && { isSettled: data.isSettled }),
+			...(data.excludeFromTotals !== undefined && {
+				excludeFromTotals: data.excludeFromTotals,
+			}),
 		};
 
 		if (data.amount !== undefined) {

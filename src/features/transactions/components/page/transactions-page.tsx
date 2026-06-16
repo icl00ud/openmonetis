@@ -150,6 +150,7 @@ export function TransactionsPage({
 		categoryId: string | undefined;
 		note: string;
 		isSettled: boolean | null;
+		excludeFromTotals: boolean;
 		dueDate: string | null;
 		boletoPaymentDate: string | null;
 		pendingDetachIds: string[];
@@ -169,6 +170,7 @@ export function TransactionsPage({
 		dueDate: string | null;
 		boletoPaymentDate: string | null;
 		isSettled: boolean | null;
+		excludeFromTotals: boolean;
 		pendingDetachIds: string[];
 		pendingUploadFiles: File[];
 		transaction: TransactionItem;
@@ -292,6 +294,7 @@ export function TransactionsPage({
 		dueDate: string | null;
 		boletoPaymentDate: string | null;
 		isSettled: boolean | null;
+		excludeFromTotals: boolean;
 		pendingDetachIds: string[];
 		pendingUploadFiles: File[];
 	}) => {
@@ -327,6 +330,7 @@ export function TransactionsPage({
 			dueDate: pendingEditData.dueDate,
 			boletoPaymentDate: pendingEditData.boletoPaymentDate,
 			isSettled: pendingEditData.isSettled ?? undefined,
+			excludeFromTotals: pendingEditData.excludeFromTotals,
 		});
 
 		if (!result.success) {
@@ -451,6 +455,7 @@ export function TransactionsPage({
 			categoryId: pendingSplitEditData.categoryId ?? null,
 			note: pendingSplitEditData.note,
 			isSettled: pendingSplitEditData.isSettled,
+			excludeFromTotals: pendingSplitEditData.excludeFromTotals,
 			dueDate: pendingSplitEditData.dueDate ?? undefined,
 			boletoPaymentDate: pendingSplitEditData.boletoPaymentDate ?? undefined,
 			isSplit: false,
