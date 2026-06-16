@@ -87,6 +87,7 @@ export type TransactionFormState = {
 	boletoPaymentDate: string;
 	note: string;
 	isSettled: boolean | null;
+	excludeFromTotals: boolean;
 };
 
 /**
@@ -213,6 +214,7 @@ export function buildTransactionInitialState(
 			paymentMethod === "Cartão de crédito"
 				? null
 				: (transaction?.isSettled ?? true),
+		excludeFromTotals: transaction?.excludeFromTotals ?? false,
 	};
 }
 

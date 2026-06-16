@@ -584,6 +584,7 @@ export const mapTransactionsData = (rows: TransactionRowWithRelations[]) =>
 			: null,
 		note: item.note ?? null,
 		isSettled: item.isSettled ?? null,
+		excludeFromTotals: item.excludeFromTotals ?? false,
 		isDivided: item.isDivided ?? false,
 		isAnticipated: item.isAnticipated ?? false,
 		anticipationId: item.anticipationId ?? null,

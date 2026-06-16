@@ -34,6 +34,7 @@ import {
 	DialogTrigger,
 } from "@/shared/components/ui/dialog";
 import { Label } from "@/shared/components/ui/label";
+import { Switch } from "@/shared/components/ui/switch";
 import { useControlledState } from "@/shared/hooks/use-controlled-state";
 import { AttachmentFilePicker } from "../../attachments/attachment-file-picker";
 import { AttachmentSection } from "../../attachments/attachment-section";
@@ -348,6 +349,7 @@ export function TransactionDialog({
 				formState.paymentMethod === "Cartão de crédito"
 					? null
 					: Boolean(formState.isSettled),
+			excludeFromTotals: formState.excludeFromTotals,
 			installmentCount:
 				formState.condition === "Parcelado" && formState.installmentCount
 					? Number(formState.installmentCount)
@@ -452,6 +454,7 @@ export function TransactionDialog({
 						formState.paymentMethod === "Cartão de crédito"
 							? null
 							: Boolean(formState.isSettled),
+					excludeFromTotals: formState.excludeFromTotals,
 					pendingDetachIds,
 					pendingUploadFiles,
 				});
@@ -477,6 +480,7 @@ export function TransactionDialog({
 						formState.paymentMethod === "Cartão de crédito"
 							? null
 							: Boolean(formState.isSettled),
+					excludeFromTotals: formState.excludeFromTotals,
 					dueDate:
 						formState.paymentMethod === "Boleto"
 							? formState.dueDate || null
@@ -645,6 +649,24 @@ export function TransactionDialog({
 									showPaymentDate={showPaymentDate}
 								/>
 							) : null}
+						</div>
+
+						<div className="border-t border-border/40 my-3" />
+
+						{/* Opções avançadas */}
+						<div className="flex items-center justify-between gap-3 rounded-md border p-3">
+							<div className="space-y-0.5">
+								<Label htmlFor="exclude-from-totals">Não contar nos totais e relatórios</Label>
+								<p className="text-xs text-muted-foreground">
+									Continua afetando o saldo da conta, mas fica fora de despesas, receitas,
+									relatórios e orçamentos.
+								</p>
+							</div>
+							<Switch
+								id="exclude-from-totals"
+								checked={formState.excludeFromTotals}
+								onCheckedChange={(checked) => handleFieldChange("excludeFromTotals", checked)}
+							/>
 						</div>
 
 						{/* Extras */}

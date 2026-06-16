@@ -29,6 +29,7 @@ export type TransactionItem = {
 	boletoPaymentDate: string | null;
 	note: string | null;
 	isSettled: boolean | null;
+	excludeFromTotals: boolean;
 	isDivided: boolean;
 	isAnticipated: boolean;
 	anticipationId: string | null;

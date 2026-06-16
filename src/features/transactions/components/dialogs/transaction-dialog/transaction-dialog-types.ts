@@ -47,6 +47,7 @@ export interface TransactionDialogProps {
 		dueDate: string | null;
 		boletoPaymentDate: string | null;
 		isSettled: boolean | null;
+		excludeFromTotals: boolean;
 		pendingDetachIds: string[];
 		pendingUploadFiles: File[];
 	}) => void;
@@ -65,6 +66,7 @@ export interface TransactionDialogProps {
 		accountId: string | undefined;
 		cardId: string | undefined;
 		isSettled: boolean | null;
+		excludeFromTotals: boolean;
 		dueDate: string | null;
 		boletoPaymentDate: string | null;
 		pendingDetachIds: string[];
