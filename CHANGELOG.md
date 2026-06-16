@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.8.0] - 2026-06-16
+
+Esta versão dá controle sobre o que entra nas contas: agora dá para marcar um lançamento para ficar fora dos totais e relatórios sem perder seu efeito no saldo. É feita sob medida para ajustes de saldo, que corrigem o saldo da conta sem representar uma despesa ou receita real — antes eles inflavam as métricas como se fossem gastos de verdade.
+
+### Adicionado
+- Opção "Não contar nos totais e relatórios" por lançamento, disponível no formulário de lançamento. O lançamento marcado continua afetando o saldo da conta/cartão, mas é excluído das somas de despesas, receitas, relatórios, orçamentos, categorias e insights. Os lançamentos excluídos ganham um selo "Fora dos totais" na listagem.
+
 ## [2.7.5] - 2026-06-13
 
 Esta versão faz um polimento pontual no dashboard, deixando os widgets mais explicativos, consistentes e confiáveis quando há listas maiores ou informações complementares para revisar.
