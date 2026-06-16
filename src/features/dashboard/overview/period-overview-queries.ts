@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { financialAccounts, transactions } from "@/db/schema";
 import {
 	buildDashboardAdminFilters,
@@ -6,6 +6,11 @@ import {
 	excludeInitialBalanceWhenConfigured,
 	excludeTransactionsFromExcludedAccounts,
 } from "@/features/dashboard/lib/transaction-filters";
+import {
+	type ExpenseBasis,
+	monthGroupExpr,
+	monthScopeFilter,
+} from "@/features/dashboard/lib/month-basis";
 import type { DashboardCardMetrics } from "@/features/dashboard/overview/dashboard-metrics-queries";
 import type {
 	IncomeExpenseBalanceData,
@@ -100,6 +105,7 @@ const emptyOverview = (period: string): DashboardPeriodOverview => {
 export async function fetchDashboardPeriodOverview(
 	userId: string,
 	period: string,
+	basis: ExpenseBasis,
 ): Promise<DashboardPeriodOverview> {
 	const adminPayerId = await getAdminPayerId(userId);
 	if (!adminPayerId) {
@@ -113,7 +119,7 @@ export async function fetchDashboardPeriodOverview(
 	const refundPattern = `${REFUND_NOTE_PREFIX}%`;
 	const rows = (await db
 		.select({
-			period: transactions.period,
+			period: monthGroupExpr(basis),
 			transactionType: transactions.transactionType,
 			totalAmount:
 				sql<number>`coalesce(sum(case when ${transactions.note} ilike ${refundPattern} then 0 else ${transactions.amount} end), 0)`.as(
@@ -133,8 +139,7 @@ export async function fetchDashboardPeriodOverview(
 		.where(
 			and(
 				...buildDashboardAdminFilters({ userId, adminPayerId }),
-				gte(transactions.period, startPeriod),
-				lte(transactions.period, period),
+				monthScopeFilter(basis, startPeriod, period),
 				inArray(transactions.transactionType, [
 					TRANSACTION_TYPE_INCOME,
 					TRANSACTION_TYPE_EXPENSE,
@@ -147,12 +152,12 @@ export async function fetchDashboardPeriodOverview(
 			),
 		)
 		.groupBy(
-			transactions.period,
+			monthGroupExpr(basis),
 			transactions.transactionType,
 			financialAccounts.excludeFromBalance,
 		)
 		.orderBy(
-			asc(transactions.period),
+			asc(monthGroupExpr(basis)),
 			asc(transactions.transactionType),
 		)) as PeriodSummaryRow[];
 
