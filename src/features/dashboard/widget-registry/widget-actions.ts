@@ -1,7 +1,8 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import type { ExpenseBasis } from "@/features/dashboard/lib/month-basis";
 import { getUser } from "@/shared/lib/auth/server";
 import { db, schema } from "@/shared/lib/db";
 
@@ -69,6 +70,27 @@ export async function updateMyAccountsWidgetPreference({
 	} catch (error) {
 		console.error("Error updating my accounts widget preference:", error);
 		return { success: false, error: "Erro ao salvar preferência do widget" };
+	}
+}
+
+export async function setExpenseBasis(
+	basis: ExpenseBasis,
+): Promise<{ success: boolean; error?: string }> {
+	try {
+		const user = await getUser();
+		await db
+			.insert(schema.userPreferences)
+			.values({ userId: user.id, expenseBasis: basis })
+			.onConflictDoUpdate({
+				target: schema.userPreferences.userId,
+				set: { expenseBasis: basis, updatedAt: new Date() },
+			});
+		revalidateTag(`dashboard-${user.id}`, "max");
+		revalidatePath("/dashboard");
+		return { success: true };
+	} catch (error) {
+		console.error("Error setting expense basis:", error);
+		return { success: false, error: "Erro ao salvar preferência" };
 	}
 }
 

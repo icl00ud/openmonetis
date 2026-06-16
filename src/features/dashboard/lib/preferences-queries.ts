@@ -1,10 +1,12 @@
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
+import type { ExpenseBasis } from "@/features/dashboard/lib/month-basis";
 import type { WidgetPreferences } from "@/features/dashboard/widget-registry/widget-actions";
 import { db, schema } from "@/shared/lib/db";
 
 interface UserDashboardPreferences {
 	dashboardWidgets: WidgetPreferences | null;
+	expenseBasis: ExpenseBasis;
 }
 
 export async function fetchUserDashboardPreferences(
@@ -17,6 +19,7 @@ export async function fetchUserDashboardPreferences(
 	const result = await db
 		.select({
 			dashboardWidgets: schema.userPreferences.dashboardWidgets,
+			expenseBasis: schema.userPreferences.expenseBasis,
 		})
 		.from(schema.userPreferences)
 		.where(eq(schema.userPreferences.userId, userId))
@@ -24,5 +27,6 @@ export async function fetchUserDashboardPreferences(
 
 	return {
 		dashboardWidgets: result[0]?.dashboardWidgets ?? null,
+		expenseBasis: (result[0]?.expenseBasis as ExpenseBasis) ?? "purchase_date",
 	};
 }
