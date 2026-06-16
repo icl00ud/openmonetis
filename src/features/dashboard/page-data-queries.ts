@@ -60,11 +60,16 @@ async function fetchDashboardQuickActionOptions(userId: string) {
 }
 
 export async function fetchDashboardPageData(userId: string, period: string) {
-	const [dashboardData, preferences, quickActionOptions] = await Promise.all([
-		fetchDashboardData(userId, period),
+	const [preferences, quickActionOptions] = await Promise.all([
 		fetchUserDashboardPreferences(userId),
 		fetchDashboardQuickActionOptions(userId),
 	]);
+
+	const dashboardData = await fetchDashboardData(
+		userId,
+		period,
+		preferences.expenseBasis,
+	);
 
 	return {
 		dashboardData,

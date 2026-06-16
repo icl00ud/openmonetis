@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { fetchAttachmentsForPeriod } from "@/features/attachments/queries";
+import type { ExpenseBasis } from "@/features/dashboard/lib/month-basis";
 import { fetchDashboardCategoryOverview } from "./categories/category-overview-queries";
 import { fetchDashboardInvoices } from "./invoices/invoices-queries";
 import { fetchDashboardAccounts } from "./lib/accounts-queries";
@@ -9,7 +10,11 @@ import { fetchDashboardNotes } from "./notes/notes-queries";
 import { fetchDashboardCurrentPeriodOverview } from "./overview/current-period-overview-queries";
 import { fetchDashboardPeriodOverview } from "./overview/period-overview-queries";
 
-async function fetchDashboardDataInternal(userId: string, period: string) {
+async function fetchDashboardDataInternal(
+	userId: string,
+	period: string,
+	basis: ExpenseBasis,
+) {
 	const [
 		periodOverview,
 		accountsSnapshot,
@@ -21,11 +26,11 @@ async function fetchDashboardDataInternal(userId: string, period: string) {
 		allAttachments,
 		inboxSnapshot,
 	] = await Promise.all([
-		fetchDashboardPeriodOverview(userId, period),
+		fetchDashboardPeriodOverview(userId, period, basis),
 		fetchDashboardAccounts(userId),
 		fetchDashboardInvoices(userId, period),
 		fetchDashboardCurrentPeriodOverview(userId, period),
-		fetchDashboardCategoryOverview(userId, period),
+		fetchDashboardCategoryOverview(userId, period, basis),
 		fetchDashboardPayers(userId, period),
 		fetchDashboardNotes(userId),
 		fetchAttachmentsForPeriod(userId, period),
@@ -78,11 +83,15 @@ async function fetchDashboardDataInternal(userId: string, period: string) {
  * Uses "use cache" with tags for revalidation on mutations.
  * Cache is keyed by userId + period, and invalidated via user-scoped tags.
  */
-export async function fetchDashboardData(userId: string, period: string) {
+export async function fetchDashboardData(
+	userId: string,
+	period: string,
+	basis: ExpenseBasis,
+) {
 	"use cache";
 	cacheTag(`dashboard-${userId}`);
 	cacheLife({ revalidate: 3 });
-	return fetchDashboardDataInternal(userId, period);
+	return fetchDashboardDataInternal(userId, period, basis);
 }
 
 export type DashboardData = Awaited<ReturnType<typeof fetchDashboardData>>;
