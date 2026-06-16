@@ -4,6 +4,7 @@ import { ACCOUNT_AUTO_INVOICE_NOTE_PREFIX } from "@/shared/lib/accounts/constant
 import { excludeTransactionsFromExcludedAccounts } from "@/shared/lib/accounts/query-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import type {
 	CategoryReportData,
 	CategoryReportFilters,
@@ -45,6 +46,7 @@ export async function fetchCategoryReport(
 			sql`${transactions.note} NOT LIKE ${`${ACCOUNT_AUTO_INVOICE_NOTE_PREFIX}%`}`,
 		),
 		excludeTransactionsFromExcludedAccounts(),
+		onlyCountedInTotals(),
 	];
 
 	// Add optional category filter

@@ -4,6 +4,7 @@ import { ACCOUNT_AUTO_INVOICE_NOTE_PREFIX } from "@/shared/lib/accounts/constant
 import { excludeTransactionsFromExcludedAccounts } from "@/shared/lib/accounts/query-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { safeToNumber as toNumber } from "@/shared/utils/number";
 import { formatPeriodMonthShort } from "@/shared/utils/period";
 import { generatePeriodRange } from "./utils";
@@ -51,6 +52,7 @@ export async function fetchCategoryChartData(
 			sql`${transactions.note} NOT LIKE ${`${ACCOUNT_AUTO_INVOICE_NOTE_PREFIX}%`}`,
 		),
 		excludeTransactionsFromExcludedAccounts(),
+		onlyCountedInTotals(),
 	];
 
 	if (categoryIds && categoryIds.length > 0) {

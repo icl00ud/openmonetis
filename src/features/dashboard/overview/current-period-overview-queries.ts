@@ -16,6 +16,7 @@ import type {
 import type { TopEstablishmentsData } from "@/features/dashboard/lib/top-establishments-queries";
 import { excludeTransactionsFromExcludedAccounts } from "@/features/dashboard/lib/transaction-filters";
 import type { PaymentConditionsData } from "@/features/dashboard/payments/payment-conditions-queries";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import type { PaymentMethodsData } from "@/features/dashboard/payments/payment-methods-queries";
 import type { PaymentStatusData } from "@/features/dashboard/payments/payment-status-queries";
 import {
@@ -598,6 +599,7 @@ export async function fetchDashboardCurrentPeriodOverview(
 				eq(transactions.period, period),
 				eq(transactions.payerId, adminPayerId),
 				excludeTransactionsFromExcludedAccounts(),
+				onlyCountedInTotals(),
 			),
 		)
 		.orderBy(

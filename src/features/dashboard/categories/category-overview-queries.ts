@@ -25,6 +25,7 @@ import {
 } from "@/features/dashboard/lib/transaction-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { safeToNumber as toNumber } from "@/shared/utils/number";
 import { getPreviousPeriod } from "@/shared/utils/period";
 
@@ -159,6 +160,7 @@ export async function fetchDashboardCategoryOverview(
 					...buildDashboardAdminFilters({ userId, adminPayerId }),
 					inArray(transactions.period, [period, previousPeriod]),
 					excludeTransactionsFromExcludedAccounts(),
+					onlyCountedInTotals(),
 					or(
 						and(
 							eq(transactions.transactionType, "Despesa"),

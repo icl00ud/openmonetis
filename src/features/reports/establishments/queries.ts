@@ -22,6 +22,7 @@ import {
 import { excludeTransactionsFromExcludedAccounts } from "@/shared/lib/accounts/query-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { safeToNumber } from "@/shared/utils/number";
 import { getPreviousPeriod } from "@/shared/utils/period";
 
@@ -120,6 +121,7 @@ export async function fetchTopEstablishmentsData(
 			eq(financialAccounts.excludeInitialBalanceFromIncome, false),
 		),
 		excludeTransactionsFromExcludedAccounts(),
+		onlyCountedInTotals(),
 	] as const;
 
 	// Fetch establishments with transaction count and total amount

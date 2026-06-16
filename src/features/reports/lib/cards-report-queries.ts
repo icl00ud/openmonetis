@@ -13,6 +13,7 @@ import {
 import { cards, categories, invoices, transactions } from "@/db/schema";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { formatDateOnly } from "@/shared/utils/date";
 import { safeToNumber } from "@/shared/utils/number";
 import {
@@ -170,6 +171,7 @@ export async function fetchCartoesReportData(
 							ne(transactions.condition, "Recorrente"),
 							lte(transactions.purchaseDate, new Date()),
 						),
+						onlyCountedInTotals(),
 					),
 				)
 				.groupBy(transactions.cardId)) as CardUsageRow[])
@@ -190,6 +192,7 @@ export async function fetchCartoesReportData(
 						eq(transactions.payerId, adminPayerId),
 						eq(transactions.transactionType, DESPESA),
 						inArray(transactions.cardId, cardIds),
+						onlyCountedInTotals(),
 					),
 				)
 				.groupBy(transactions.cardId)) as CardUsageRow[])
@@ -306,6 +309,7 @@ async function fetchCardDetail(
 						lte(transactions.period, currentPeriod),
 						eq(transactions.payerId, adminPayerId),
 						eq(transactions.transactionType, DESPESA),
+						onlyCountedInTotals(),
 					),
 				)
 				.groupBy(transactions.period)
@@ -336,6 +340,7 @@ async function fetchCardDetail(
 						eq(transactions.period, currentPeriod),
 						eq(transactions.payerId, adminPayerId),
 						eq(transactions.transactionType, DESPESA),
+						onlyCountedInTotals(),
 					),
 				)
 				.groupBy(transactions.categoryId)) as CategoryAmountRow[])
@@ -401,6 +406,7 @@ async function fetchCardDetail(
 						eq(transactions.period, currentPeriod),
 						eq(transactions.payerId, adminPayerId),
 						eq(transactions.transactionType, DESPESA),
+						onlyCountedInTotals(),
 					),
 				)
 				.orderBy(transactions.amount)

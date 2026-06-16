@@ -12,6 +12,7 @@ import { ACCOUNT_AUTO_INVOICE_NOTE_PREFIX } from "@/shared/lib/accounts/constant
 import { excludeTransactionsFromExcludedAccounts } from "@/shared/lib/accounts/query-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { safeToNumber } from "@/shared/utils/number";
 import { getPreviousPeriod } from "@/shared/utils/period";
 
@@ -66,6 +67,8 @@ async function aggregateMonthDataInternal(userId: string, period: string) {
 		if (excludeExcludedAccounts) {
 			conditions.push(excludeTransactionsFromExcludedAccounts());
 		}
+
+		conditions.push(onlyCountedInTotals());
 
 		return conditions;
 	};
@@ -176,6 +179,7 @@ async function aggregateMonthDataInternal(userId: string, period: string) {
 					eq(transactions.transactionType, "Despesa"),
 					adminPayerCondition,
 					autoInvoiceExclusion,
+					onlyCountedInTotals(),
 				),
 			)
 			.leftJoin(

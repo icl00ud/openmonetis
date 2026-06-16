@@ -11,6 +11,7 @@ import {
 } from "@/shared/lib/categories/constants";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 import { calculatePercentageChange } from "@/shared/utils/math";
 import { safeToNumber as toNumber } from "@/shared/utils/number";
 import { getPreviousPeriod } from "@/shared/utils/period";
@@ -64,6 +65,7 @@ export async function fetchCategoryDetails(
 					eq(transactions.period, period),
 					eq(transactions.payerId, adminPayerId),
 					...(isInvoiceCategory ? [] : [sanitizedNote]),
+					onlyCountedInTotals(),
 				),
 				with: {
 					payer: true,
@@ -114,6 +116,7 @@ export async function fetchCategoryDetails(
 						eq(transactions.payerId, adminPayerId),
 						...(isInvoiceCategory ? [] : [sanitizedNote]),
 						eq(transactions.period, previousPeriod),
+						onlyCountedInTotals(),
 						or(
 							isNull(transactions.note),
 							ne(transactions.note, INITIAL_BALANCE_NOTE),

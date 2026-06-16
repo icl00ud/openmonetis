@@ -9,6 +9,7 @@ import { ACCOUNT_AUTO_INVOICE_NOTE_PREFIX } from "@/shared/lib/accounts/constant
 import { excludeTransactionsFromExcludedAccounts } from "@/shared/lib/accounts/query-filters";
 import { db } from "@/shared/lib/db";
 import { getAdminPayerId } from "@/shared/lib/payers/get-admin-id";
+import { onlyCountedInTotals } from "@/shared/lib/transactions/query-filters";
 
 const toNumber = (value: string | number | null | undefined) => {
 	if (typeof value === "number") return value;
@@ -97,6 +98,7 @@ export async function fetchBudgetsForUser(
 						sql`${transactions.note} NOT LIKE ${`${ACCOUNT_AUTO_INVOICE_NOTE_PREFIX}%`}`,
 					),
 					excludeTransactionsFromExcludedAccounts(),
+					onlyCountedInTotals(),
 				),
 			)
 			.groupBy(transactions.categoryId);
@@ -184,6 +186,7 @@ export async function fetchCategoryBudgetSummary(
 					sql`${transactions.note} NOT LIKE ${`${ACCOUNT_AUTO_INVOICE_NOTE_PREFIX}%`}`,
 				),
 				excludeTransactionsFromExcludedAccounts(),
+				onlyCountedInTotals(),
 			),
 		);
 
