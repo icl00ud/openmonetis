@@ -1,4 +1,4 @@
-import { and, eq, inArray, or, sql } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 import {
 	budgets,
 	categories,
@@ -16,6 +16,11 @@ import type {
 	GoalProgressItem,
 	GoalsProgressData,
 } from "@/features/dashboard/goals-progress/goals-progress-queries";
+import {
+	type ExpenseBasis,
+	monthGroupExpr,
+	monthScopeFilter,
+} from "@/features/dashboard/lib/month-basis";
 import {
 	buildDashboardAdminFilters,
 	excludeAutoInvoiceEntries,
@@ -37,6 +42,7 @@ type CategorySnapshotRow = {
 	categoryIcon: string | null;
 	categoryType: string | null;
 	period: string | null;
+	effectiveMonth: string;
 	condition: string;
 	total: number;
 	absoluteTotal: number;
@@ -110,12 +116,12 @@ const aggregateCategoryRows = (
 			continue;
 		}
 
-		const key = `${row.categoryId}:${row.period ?? "sem-periodo"}`;
+		const key = `${row.categoryId}:${row.effectiveMonth}`;
 		const current = grouped.get(key) ?? {
 			categoryId: row.categoryId,
 			categoryName: row.categoryName,
 			categoryIcon: row.categoryIcon,
-			period: row.period,
+			period: row.effectiveMonth,
 			total: 0,
 		};
 
@@ -129,6 +135,7 @@ const aggregateCategoryRows = (
 export async function fetchDashboardCategoryOverview(
 	userId: string,
 	period: string,
+	basis: ExpenseBasis,
 ): Promise<DashboardCategoryOverview> {
 	const adminPayerId = await getAdminPayerId(userId);
 	if (!adminPayerId) {
@@ -145,6 +152,7 @@ export async function fetchDashboardCategoryOverview(
 				categoryIcon: categories.icon,
 				categoryType: categories.type,
 				period: transactions.period,
+				effectiveMonth: monthGroupExpr(basis),
 				condition: transactions.condition,
 				total: sql<number>`coalesce(sum(${transactions.amount}), 0)`,
 				absoluteTotal: sql<number>`coalesce(sum(abs(${transactions.amount})), 0)`,
@@ -158,7 +166,10 @@ export async function fetchDashboardCategoryOverview(
 			.where(
 				and(
 					...buildDashboardAdminFilters({ userId, adminPayerId }),
-					inArray(transactions.period, [period, previousPeriod]),
+					or(
+						monthScopeFilter(basis, previousPeriod, period),
+						eq(transactions.period, period),
+					),
 					excludeTransactionsFromExcludedAccounts(),
 					onlyCountedInTotals(),
 					or(
@@ -183,6 +194,7 @@ export async function fetchDashboardCategoryOverview(
 				categories.icon,
 				categories.type,
 				transactions.period,
+				monthGroupExpr(basis),
 				transactions.condition,
 			),
 		db
